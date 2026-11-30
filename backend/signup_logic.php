@@ -1,13 +1,15 @@
 <?php
-session_start();
+
 
 // =========================
 //   SESSION SECURITY
 // =========================
 ini_set('session.use_strict_mode', 1);
 ini_set('session.cookie_httponly', 1);
-ini_set('session.cookie_secure', 0); // 1 bei HTTPS
+ini_set('session.cookie_secure', 0);
 ini_set('session.cookie_samesite', 'Strict');
+
+session_start();
 session_regenerate_id(true);
 
 // =========================
@@ -28,9 +30,9 @@ unset($_SESSION['csrf_token']);
 //   DB CONNECTION
 // =========================
 $servername = "localhost";
-$username   = "root";
-$password   = "";
-$dbname     = "db_login_signup";
+$username   = "group1_app";
+$password   = "Password123";
+$dbname     = "GROUP1";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 $conn->set_charset("utf8mb4");
@@ -70,7 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $hashedPassword = password_hash($inputPassword, PASSWORD_DEFAULT);
 
     // Prüfen, ob Username bereits existiert
-    $stmt = $conn->prepare("SELECT ID FROM user WHERE username = ?");
+    $stmt = $conn->prepare("SELECT id FROM users WHERE username = ?");
     $stmt->bind_param("s", $inputUsername);
     $stmt->execute();
     $stmt->store_result();
@@ -87,7 +89,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->close();
 
     // User eintragen
-    $sql = "INSERT INTO user (username, password, email) VALUES (?, ?, ?)";
+    $sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
     $stmt = $conn->prepare($sql);
 
     if (!$stmt) {

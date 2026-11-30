@@ -1,5 +1,5 @@
 <?php
-session_start();
+
 
 // =========================
 //      SESSION SECURITY
@@ -8,6 +8,7 @@ ini_set('session.use_strict_mode', 1);
 ini_set('session.cookie_httponly', 1);
 ini_set('session.cookie_secure', 0); // 1 wenn HTTPS
 ini_set('session.cookie_samesite', 'Strict');
+session_start();
 session_regenerate_id(true);
 
 // =========================
@@ -29,9 +30,9 @@ unset($_SESSION['csrf_token']);
 //       DB CONNECTION
 // =========================
 $servername = "localhost";
-$username   = "root";
-$password   = "";
-$dbname     = "db_login_signup";
+$username   = "group1_app";
+$password   = "Password123";
+$dbname     = "GROUP1";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 $conn->set_charset("utf8mb4");
@@ -46,7 +47,7 @@ if ($conn->connect_error) {
 // =========================
 function fetch_data(mysqli $conn): array
 {
-    $sql = "SELECT ID, username, password, email FROM user";
+    $sql = "SELECT id, username, password, email FROM users";
     $stmt = $conn->prepare($sql);
 
     if (!$stmt) {
@@ -101,7 +102,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             if (password_verify($inputPassword, $user['password'])) {
 
                 $validLogin = true;
-                $userId = $user['ID'];
+                $userId = $user['id'];
                 break;
             }
         }   

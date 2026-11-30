@@ -11,9 +11,9 @@ if (!isset($_SESSION["user_id"])) {
 //   DB CONNECTION
 // =========================
 $servername = "localhost";
-$username   = "root";
-$password   = "";
-$dbname     = "db_login_signup";
+$username   = "group1_app";
+$password   = "Password123";
+$dbname     = "GROUP1";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 $conn->set_charset("utf8mb4");
@@ -27,7 +27,7 @@ if ($conn->connect_error) {
 // =========================
 $userId = $_SESSION["user_id"];
 
-$stmt = $conn->prepare("SELECT username FROM user WHERE ID = ?");
+$stmt = $conn->prepare("SELECT username FROM users WHERE id = ?");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
 
